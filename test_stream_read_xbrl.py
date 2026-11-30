@@ -62,7 +62,7 @@ expected_data = (
         "staff_costs": None,
         "tangible_fixed_assets": Decimal(159770),
         "tax_on_profit_or_loss_on_ordinary_activities": None,
-        "taxonomy": "",
+        "taxonomy": "http://xbrl.frc.org.uk/fr/2021-01-01/core",
         "total_assets_less_current_liabilities": None,
         "turnover_gross_operating_revenue": None,
         "error": None,
@@ -103,7 +103,7 @@ expected_data = (
         "staff_costs": None,
         "tangible_fixed_assets": Decimal(159999),
         "tax_on_profit_or_loss_on_ordinary_activities": None,
-        "taxonomy": "",
+        "taxonomy": "http://xbrl.frc.org.uk/fr/2021-01-01/core",
         "total_assets_less_current_liabilities": None,
         "turnover_gross_operating_revenue": None,
         "error": None,
@@ -144,7 +144,7 @@ expected_data = (
         "staff_costs": None,
         "tangible_fixed_assets": Decimal(883),
         "tax_on_profit_or_loss_on_ordinary_activities": None,
-        "taxonomy": "",
+        "taxonomy": "http://xbrl.frc.org.uk/fr/2021-01-01/core",
         "total_assets_less_current_liabilities": Decimal(1023),
         "turnover_gross_operating_revenue": None,
         "error": None,
@@ -185,7 +185,7 @@ expected_data = (
         "staff_costs": None,
         "tangible_fixed_assets": None,
         "tax_on_profit_or_loss_on_ordinary_activities": None,
-        "taxonomy": "",
+        "taxonomy": "http://xbrl.frc.org.uk/fr/2021-01-01/core",
         "total_assets_less_current_liabilities": Decimal(100),
         "turnover_gross_operating_revenue": None,
         "error": None,
@@ -226,7 +226,7 @@ expected_data = (
         "staff_costs": None,
         "tangible_fixed_assets": None,
         "tax_on_profit_or_loss_on_ordinary_activities": None,
-        "taxonomy": "",
+        "taxonomy": "http://xbrl.frc.org.uk/fr/2019-01-01/core",
         "total_assets_less_current_liabilities": Decimal(3887),
         "turnover_gross_operating_revenue": None,
         "error": None,
@@ -267,7 +267,7 @@ expected_data = (
         "staff_costs": None,
         "tangible_fixed_assets": Decimal(1400),
         "tax_on_profit_or_loss_on_ordinary_activities": None,
-        "taxonomy": "",
+        "taxonomy": "http://xbrl.frc.org.uk/fr/2021-01-01/core",
         "total_assets_less_current_liabilities": Decimal(8382),
         "turnover_gross_operating_revenue": None,
         "error": None,
@@ -308,7 +308,7 @@ expected_data = (
         "staff_costs": None,
         "tangible_fixed_assets": Decimal(1750),
         "tax_on_profit_or_loss_on_ordinary_activities": None,
-        "taxonomy": "",
+        "taxonomy": "http://xbrl.frc.org.uk/fr/2021-01-01/core",
         "total_assets_less_current_liabilities": None,
         "turnover_gross_operating_revenue": None,
         "error": None,
@@ -349,7 +349,7 @@ expected_data = (
         "staff_costs": None,
         "tangible_fixed_assets": None,
         "tax_on_profit_or_loss_on_ordinary_activities": None,
-        "taxonomy": "",
+        "taxonomy": "http://xbrl.frc.org.uk/fr/2021-01-01/core",
         "total_assets_less_current_liabilities": None,
         "turnover_gross_operating_revenue": None,
         "error": None,
@@ -390,7 +390,7 @@ expected_data = (
         "staff_costs": None,
         "tangible_fixed_assets": Decimal(385000),
         "tax_on_profit_or_loss_on_ordinary_activities": None,
-        "taxonomy": "",
+        "taxonomy": "http://xbrl.frc.org.uk/fr/2021-01-01/core",
         "total_assets_less_current_liabilities": Decimal(388507),
         "turnover_gross_operating_revenue": None,
         "error": None,
@@ -431,7 +431,7 @@ expected_data = (
         "staff_costs": None,
         "tangible_fixed_assets": None,
         "tax_on_profit_or_loss_on_ordinary_activities": None,
-        "taxonomy": "",
+        "taxonomy": "http://xbrl.frc.org.uk/fr/2021-01-01/core",
         "total_assets_less_current_liabilities": None,
         "turnover_gross_operating_revenue": None,
         "error": None,
@@ -472,7 +472,7 @@ expected_data = (
         "staff_costs": None,
         "tangible_fixed_assets": Decimal(24016),
         "tax_on_profit_or_loss_on_ordinary_activities": None,
-        "taxonomy": "",
+        "taxonomy": "http://xbrl.frc.org.uk/fr/2021-01-01/core",
         "total_assets_less_current_liabilities": Decimal(1236),
         "turnover_gross_operating_revenue": None,
         "error": None,
@@ -513,7 +513,7 @@ expected_data = (
         "staff_costs": None,
         "tangible_fixed_assets": None,
         "tax_on_profit_or_loss_on_ordinary_activities": None,
-        "taxonomy": "",
+        "taxonomy": "http://xbrl.frc.org.uk/fr/2021-01-01/core",
         "total_assets_less_current_liabilities": None,
         "turnover_gross_operating_revenue": None,
         "error": None,
@@ -554,7 +554,7 @@ expected_data = (
         "staff_costs": None,
         "tangible_fixed_assets": None,
         "tax_on_profit_or_loss_on_ordinary_activities": None,
-        "taxonomy": "",
+        "taxonomy": "http://xbrl.frc.org.uk/fr/2019-01-01/core",
         "total_assets_less_current_liabilities": Decimal(1),
         "turnover_gross_operating_revenue": None,
         "error": None,
@@ -1371,3 +1371,114 @@ def test_parsing_decimal_dashes(dash: str) -> None:
     with stream_read_xbrl_zip(stream_zip(member_files)) as (columns, rows):
         row = next(iter(rows))
         assert dict(zip(columns, row, strict=True))["turnover_gross_operating_revenue"] is None
+
+
+def _taxonomy_from_namespaces(namespaces: tuple[str, ...], descendant_namespaces: tuple[str, ...] = ()) -> str:
+    declarations = " ".join(f'xmlns:n{i}="{namespace}"' for i, namespace in enumerate(namespaces))
+    descendant_declarations = " ".join(f'xmlns:d{i}="{namespace}"' for i, namespace in enumerate(descendant_namespaces))
+    html = f"""
+        <html xmlns:ix="http://www.xbrl.org/2013/inlineXBRL" {declarations}>
+            <ix:nonNumeric {descendant_declarations} name="ns11:BalanceSheetDate">10 February 2023</ix:nonNumeric>
+        </html>
+    """.encode()
+
+    member_files = (
+        (
+            "Prod223_3383_00001346_20220930.html",
+            datetime.now().astimezone(),
+            0o600,
+            ZIP_32,
+            (html,),
+        ),
+    )
+    with stream_read_xbrl_zip(stream_zip(member_files)) as (columns, rows):
+        row = next(iter(rows))
+        taxonomy = dict(zip(columns, row, strict=True))["taxonomy"]
+        assert isinstance(taxonomy, str)
+        return taxonomy
+
+
+taxonomies = [
+    "http://www.xbrl.org/uk/fr/gaap/pt/2004-12-01",
+    "http://www.xbrl.org/uk/gaap/core/2009-09-01",
+    "http://xbrl.frc.org.uk/fr/2014-09-01/core",
+    "http://xbrl.frc.org.uk/fr/2015-01-01/core",
+    "http://xbrl.frc.org.uk/fr/2018-01-01/core",
+    "http://xbrl.frc.org.uk/fr/2023-01-01/core",
+    "http://xbrl.frc.org.uk/fr/2025-01-01/core",
+]
+
+
+@pytest.mark.parametrize("taxonomy", taxonomies)
+def test_taxonomy_recognised(taxonomy: str) -> None:
+    assert _taxonomy_from_namespaces((taxonomy,)) == taxonomy
+
+
+def test_taxonomy_ignores_other_namespaces() -> None:
+    taxonomy = "http://xbrl.frc.org.uk/fr/2025-01-01/core"
+    assert (
+        _taxonomy_from_namespaces((
+            "http://xbrl.frc.org.uk/cd/2025-01-01/business",
+            taxonomy,
+            "http://xbrl.frc.org.uk/reports/2025-01-01/direp",
+            "http://www.xbrl.org/2003/instance",
+        ))
+        == taxonomy
+    )
+
+
+lookalike_namespaces = [
+    "http://xbrl.frc.org.uk/cd/2025-01-01/business",
+    "http://xbrl.frc.org.uk/fr/2025-01-01/core/extra",
+    "http://xbrl.frc.org.uk/fr/2025/core",
+    "https://xbrl.frc.org.uk/fr/2025-01-01/core",
+    "http://example.com/fr/2025-01-01/core",
+]
+
+
+@pytest.mark.parametrize("namespace", lookalike_namespaces)
+def test_taxonomy_not_recognised(namespace: str) -> None:
+    assert not _taxonomy_from_namespaces((namespace,))
+
+
+def test_taxonomy_empty_when_no_namespaces() -> None:
+    assert not _taxonomy_from_namespaces(())
+
+
+def test_taxonomy_multiple_namespaces_sorted() -> None:
+    # Declared out of order to check the result does not depend on declaration order
+    assert (
+        _taxonomy_from_namespaces((
+            "http://xbrl.frc.org.uk/fr/2024-01-01/core",
+            "http://www.xbrl.org/uk/gaap/core/2009-09-01",
+            "http://xbrl.frc.org.uk/fr/2020-01-01/core",
+        ))
+        == "http://www.xbrl.org/uk/gaap/core/2009-09-01;"
+        "http://xbrl.frc.org.uk/fr/2020-01-01/core;"
+        "http://xbrl.frc.org.uk/fr/2024-01-01/core"
+    )
+
+
+def test_taxonomy_declared_on_descendant_element() -> None:
+    # Some inline XBRL filings declare the core namespace on an ix element rather than on the root
+    taxonomy = "http://xbrl.frc.org.uk/fr/2025-01-01/core"
+    assert _taxonomy_from_namespaces((), (taxonomy,)) == taxonomy
+
+
+def test_taxonomy_root_and_descendant_namespaces_combined() -> None:
+    assert (
+        _taxonomy_from_namespaces(
+            ("http://www.xbrl.org/uk/gaap/core/2009-09-01",),
+            ("http://xbrl.frc.org.uk/fr/2024-01-01/core",),
+        )
+        == "http://www.xbrl.org/uk/gaap/core/2009-09-01;http://xbrl.frc.org.uk/fr/2024-01-01/core"
+    )
+
+
+def test_taxonomy_same_namespace_on_root_and_descendant_not_duplicated() -> None:
+    taxonomy = "http://xbrl.frc.org.uk/fr/2024-01-01/core"
+    assert _taxonomy_from_namespaces((taxonomy,), (taxonomy,)) == taxonomy
+
+
+def test_taxonomy_descendant_lookalike_not_recognised() -> None:
+    assert not _taxonomy_from_namespaces((), ("https://xbrl.frc.org.uk/fr/2025-01-01/core",))
